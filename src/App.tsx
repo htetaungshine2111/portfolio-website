@@ -29,16 +29,25 @@ type ProfessionalProject = {
   description: string;
   contribution: string;
 };
-const professionalProjects: ProfessionalProject[]  = [
+const professionalProjects: ProfessionalProject[] = [
   {
-  name: "Better HR",
-  website: "https://www.betterhr.com/",
-  technologies: ["Laravel", "Vue.js", "MySQL", "REST APIs", "GraphQL"],
-  description:
-    "HR and payroll management software supporting employees, attendance, payroll, and related business workflows.",
-  contribution:
-    "Contributed web application features and third-party integrations, working with QA to troubleshoot issues and maintain stability.",
-},
+    name: "Japan Hundsun — Payment & Payslip Automation",
+    website: "https://www.hundsun.co.jp/",
+    technologies: ["Python", "Node.js", "Excel VBA / Macros", "Web Automation"],
+    description:
+      "Internal tools for checking user payment amounts, preparing employee payslips, and automating payment-related data processing and reporting.",
+    contribution:
+      "Developed internal tools to calculate and validate payment amounts, automated employee payslip generation and email delivery using Excel VBA, and built Python and Node.js scripts for web automation, file processing, financial calculations, and email reporting.",
+  },
+  {
+    name: "Better HR",
+    website: "https://www.betterhr.com/",
+    technologies: ["Laravel", "Vue.js", "MySQL", "REST APIs", "GraphQL"],
+    description:
+      "HR and payroll management software supporting employees, attendance, payroll, and related business workflows.",
+    contribution:
+      "Contributed web application features and third-party integrations, working with QA to troubleshoot issues and maintain stability.",
+  },
   {
     name: "Amay Mother Finance",
     technologies: ["Laravel", "MySQL", "REST APIs"],
@@ -67,17 +76,28 @@ const professionalProjects: ProfessionalProject[]  = [
   },
 ];
 
-const softwareExperience = [
+type SoftwareRole = {
+  title: string;
+  company: string;
+  website?: string;
+  location: string;
+  dates: string;
+  contributions: string[];
+};
+
+const softwareExperience: SoftwareRole[] = [
   {
     title: "System Engineer",
     company: "Japan Hundsun Software Inc.",
+    website: "https://www.hundsun.co.jp/",
     location: "Tokyo, Japan",
     dates: "Aug 2022 – Mar 2025",
     contributions: [
-      "Developed automation scripts and tools using Python, Java, Node.js, and Excel VBA/macros.",
-      "Built and enhanced enterprise web application features using PHP and JavaScript.",
-      "Scheduled automated tasks with cron and supported testing, debugging, and issue investigation.",
-      "Prepared system verification documentation and collaborated with engineering teams on application delivery.",
+      "Built internal tools to calculate user payment amounts and verify whether the amounts matched expected values.",
+      "Created Excel VBA macros to prepare payslips in the company's required format and send them to employees by email.",
+      "Developed Node.js and Python scripts to access websites, download and read files, calculate amounts, display results, and email reports.",
+      "Developed enterprise web application features using PHP and JavaScript, and worked with Java-based tools.",
+      "Supported scheduled automation, testing, debugging, and system verification documentation.",
     ],
   },
   {
@@ -340,20 +360,16 @@ function App() {
                 <p className="mt-4 leading-relaxed text-gray-300">{project.description}</p>
                 <h4 className="mt-5 font-semibold text-white">My contribution</h4>
                 <p className="mt-2 leading-relaxed text-gray-300">{project.contribution}</p>
-               {project.website && (
-  <a
-    href={project.website}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="inline-flex items-center mt-6
-               bg-indigo-600 hover:bg-indigo-500
-               text-white px-5 py-3 rounded-lg
-               font-semibold transition-colors"
-  >
-    Visit Company Website ↗
-  </a>
-)}
-                
+                {project.website && (
+                  <a
+                    href={project.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-6 inline-flex items-center rounded-lg bg-indigo-600 px-5 py-3 font-semibold text-white transition-colors hover:bg-indigo-500"
+                  >
+                    Visit Company Website ↗
+                  </a>
+                )}
               </article>
             ))}
           </div>
@@ -370,6 +386,16 @@ function App() {
                   <div>
                     <h3 className="text-xl font-semibold sm:text-2xl">{role.title}</h3>
                     <p className="mt-1 text-indigo-300">{role.company} | {role.location}</p>
+                    {role.website && (
+                      <a
+                        href={role.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-2 inline-block text-sm text-gray-300 underline decoration-gray-600 underline-offset-4 hover:text-indigo-300"
+                      >
+                        Company website ↗
+                      </a>
+                    )}
                   </div>
                   <p className="text-sm text-gray-400">{role.dates}</p>
                 </div>
